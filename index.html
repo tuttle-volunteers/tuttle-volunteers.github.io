@@ -275,7 +275,7 @@ details p{padding:0 0 16px;color:var(--soft)}
         <h2>Ready to be someone's favorite part of the week?</h2>
         <p>We'll follow up about training and scheduling.</p>
       </div>
-      <form class="signup-form" id="signupForm" action="https://formsubmit.co/dcf3749676c6a27c1377a70f3669cab7" method="POST">
+      <form class="signup-form" id="signupForm" action="https://formsubmit.co/tuttlevolunteers@gmail.com" method="POST" referrerpolicy="unsafe-url">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
@@ -367,7 +367,6 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
 <script>
 {
   const EMAIL = "tuttlevolunteers@gmail.com";
-  const FORMSUBMIT = "dcf3749676c6a27c1377a70f3669cab7";
 
   const mk = (el, lead) => {
     if (!EMAIL) { el.textContent = lead ? 'Contact email coming soon.' : ''; return; }
@@ -398,15 +397,15 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
     button.textContent = 'Sending…';
     sent.textContent = '';
     try {
-      const response = await fetch('https://formsubmit.co/ajax/' + FORMSUBMIT, {
+      const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(EMAIL), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        referrerPolicy: 'unsafe-url',
         body: JSON.stringify({
           _subject: 'Volunteer sign-up: ' + student,
           _template: 'table',
           _captcha: 'false',
           _replyto: clean(data.get('parentEmail')),
-          _url: location.href.split('#')[0],
           _honey: '',
           'Student name': student,
           School: clean(data.get('school')),
@@ -423,15 +422,20 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
         })
       });
       const result = await response.json();
-      if (!response.ok || String(result.success) !== 'true') throw new Error('send failed');
+      if (!response.ok || String(result.success) !== 'true') {
+        const activation = /activat/i.test(String(result && result.message || ''));
+        throw new Error(activation ? 'activate' : 'send failed');
+      }
       form.hidden = true;
       thanks.hidden = false;
       thanks.textContent = "You're signed up. We'll email you about training and scheduling.";
       thanks.focus();
-    } catch {
+    } catch (err) {
       button.disabled = false;
       button.textContent = 'Send my sign-up';
-      sent.textContent = "That didn't send. Try again, or email " + EMAIL + '.';
+      sent.textContent = err && err.message === 'activate'
+        ? 'Check ' + EMAIL + ' and click the newest Activate Form link, then send this again.'
+        : "That didn't send. Try again, or email " + EMAIL + '.';
     }
   });
 }
