@@ -263,6 +263,8 @@ details p{padding:0 0 16px;color:var(--soft)}
 .signup-form .btn:disabled{opacity:.7;cursor:default;transform:none;box-shadow:0 5px 0 #14183a}
 .signup-form :focus-visible,.thanks:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .signup-form .sent{margin:0;font-size:16px;font-weight:600}
+.signup-form .sent{margin:0;font-size:16px;font-weight:600}
+.signup-form .privacy{margin:0;font-size:14px;color:#4a5078}
 .thanks{margin:0;font:600 22px Fredoka,sans-serif}
 .hp{position:absolute;left:-9999px;height:0;width:0;overflow:hidden}
 @media(max-width:760px){.signup-grid{grid-template-columns:minmax(0,1fr)}}
@@ -341,6 +343,7 @@ details p{padding:0 0 16px;color:var(--soft)}
           <label><input type="checkbox" name="transport" value="Yes" required> I have my own transportation to Tuttle</label>
           <label><input type="checkbox" name="commitment" value="Yes" required> I understand this needs a consistent weekly commitment</label>
         </div>
+        <p class="privacy">We use this information only to contact you and your parent or guardian about volunteering at Tuttle. It's seen only by our volunteer coordinators and is never shared or sold.</p>
         <button class="btn main" type="submit">Send my sign-up</button>
         <p class="sent" id="sent" role="alert"></p>
       </form>
@@ -357,7 +360,8 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
 </style>
 <footer class="band" style="padding-block:34px">
   <div class="wrap">
-    <div><b>Tuttle After-School Volunteers</b>Organized by parent volunteers in partnership with Tuttle Elementary.</div>
+    <div><b>Tuttle After-School Volunteers
+    </b>Organized by parent volunteers to support Tuttle Elementary. This is an independent volunteer effort, not an official Sarasota County Schools website.</div>
     <div>Tuttle Elementary<br>2863 8th St, Sarasota, FL 34237<br><span id="footMail"></span></div>
   </div>
 </footer>
