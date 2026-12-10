@@ -275,10 +275,8 @@ details p{padding:0 0 16px;color:var(--soft)}
         <h2>Ready to be someone's favorite part of the week?</h2>
         <p>We'll follow up about training and scheduling.</p>
       </div>
-      <form class="signup-form" id="signupForm" action="https://formsubmit.co/tuttlevolunteers@gmail.com" method="POST" referrerpolicy="unsafe-url">
+      <form class="signup-form" id="signupForm" novalidate>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
         <div class="signup-grid">
           <label>Student name
             <input name="name" required autocomplete="name">
@@ -379,6 +377,9 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
   mk(document.getElementById('mailLine'), true);
   mk(document.getElementById('footMail'), false);
 
+  // Paste your Apps Script web app URL (ends in /exec)
+  const ENDPOINT = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+
   const form = document.getElementById('signupForm');
   const sent = document.getElementById('sent');
   const thanks = document.getElementById('thanks');
@@ -391,41 +392,30 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     if (clean(data.get('_honey'))) return;
-    const days = data.getAll('days');
-    const student = clean(data.get('name'));
+
+    const body = new URLSearchParams({
+      'Student name': clean(data.get('name')),
+      'School': clean(data.get('school')),
+      'Grade': clean(data.get('grade')),
+      'Student email': clean(data.get('email')),
+      'Parent/guardian name': clean(data.get('parentName')),
+      'Parent/guardian email': clean(data.get('parentEmail')),
+      'Parent/guardian phone': clean(data.get('parentPhone')),
+      'Days available': data.getAll('days').join(', '),
+      'Languages': clean(data.get('languages')),
+      'Friend': clean(data.get('friend')),
+      'Own transportation': clean(data.get('transport')),
+      'Weekly commitment': clean(data.get('commitment'))
+    });
+
     button.disabled = true;
-    button.textContent = 'Sending…';
+    button.textContent = 'Sending...';
     sent.textContent = '';
     try {
-      const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(EMAIL), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        referrerPolicy: 'unsafe-url',
-        body: JSON.stringify({
-          _subject: 'Volunteer sign-up: ' + student,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: clean(data.get('parentEmail')),
-          _honey: '',
-          'Student name': student,
-          School: clean(data.get('school')),
-          Grade: clean(data.get('grade')),
-          'Student email': clean(data.get('email')),
-          'Parent/guardian name': clean(data.get('parentName')),
-          'Parent/guardian email': clean(data.get('parentEmail')),
-          'Parent/guardian phone': clean(data.get('parentPhone')),
-          'Days you could volunteer': days.length ? days.join(', ') : '—',
-          'Languages you speak besides English': clean(data.get('languages')) || '—',
-          "Friend you'd like to volunteer with": clean(data.get('friend')) || '—',
-          'Own transportation': clean(data.get('transport')) || '—',
-          'Weekly commitment': clean(data.get('commitment')) || '—'
-        })
-      });
+      // URLSearchParams body = no CORS preflight, which Apps Script can't answer
+      const response = await fetch(ENDPOINT, { method: 'POST', body });
       const result = await response.json();
-      if (!response.ok || String(result.success) !== 'true') {
-        const activation = /activat/i.test(String(result && result.message || ''));
-        throw new Error(activation ? 'activate' : 'send failed');
-      }
+      if (!result.ok) throw new Error(result.error || 'send failed');
       form.hidden = true;
       thanks.hidden = false;
       thanks.textContent = "You're signed up. We'll email you about training and scheduling.";
@@ -433,9 +423,7 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
     } catch (err) {
       button.disabled = false;
       button.textContent = 'Send my sign-up';
-      sent.textContent = err && err.message === 'activate'
-        ? 'Check ' + EMAIL + ' and click the newest Activate Form link, then send this again.'
-        : "That didn't send. Try again, or email " + EMAIL + '.';
+      sent.textContent = "That didn't send. Try again, or email " + EMAIL + '.';
     }
   });
 }
