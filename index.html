@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,7 +115,7 @@ nav .links a:hover{color:var(--lime)}
     <div class="sticker"><b>80 to 100</b><span>kids, pre-K to 5th grade</span></div>
     <div class="sticker"><b>3:30 to 6</b><span>p.m., about</span></div>
     <div class="sticker"><b>5 to 6</b><span>volunteers needed a day</span></div>
-    <div class="sticker"><b>Free training</b><span>before you start</span></div>
+    <div class="sticker"><b>Free training</b><span>in person, before you start</span></div>
   </div>
 </section>
 
@@ -191,6 +192,8 @@ dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 16px;padding
 dl div:last-child{border-bottom:0}
 dt{font:600 17px Fredoka,sans-serif}
 dd{margin:0}
+dd a{color:var(--blue);font-weight:600}
+.steps{margin:0;padding-left:1.2em;display:grid;gap:4px}
 @media(max-width:760px){.details .wrap{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band details" id="details">
@@ -205,9 +208,10 @@ dd{margin:0}
         <div><dt>Commitment</dt><dd>The same day or days each week. Minimum commitment to be announced.</dd></div>
         <div><dt>Where</dt><dd>Tuttle Elementary<br>2863 8th St, Sarasota, FL 34237</dd></div>
         <div><dt>Who</dt><dd>High school students. No experience needed.</dd></div>
-        <div><dt>Training</dt><dd>Provided before you start.</dd></div>
-        <div><dt>Service hours</dt><dd>You earn volunteer service hours. Check with your counselor about logging them for Bright Futures, honor societies or other programs.</dd></div>
-        <div><dt>Getting there</dt><dd>You need your own transportation.</dd></div>
+        <div><dt>Training</dt><dd>An in-person orientation at Tuttle before your first day, about 60 to 90 minutes. Your first afternoon, you work alongside after-school staff to learn the routines. Orientation time is logged with your volunteer hours.</dd></div>
+        <div><dt>Service hours</dt><dd>You earn volunteer service hours. Check with your counselor about logging them for Bright Futures, honor societies or other programs. See the district's <a href="https://sarasotacountyschools.net/page/high-school-community-service-volunteering-hours" target="_blank" rel="noopener">community service and Bright Futures hours page</a>.</dd></div>
+        <div><dt>Getting there</dt><dd>You need your own transportation. If you arrive before 4:15, check in at the front office. After that, park behind the school and check in with Ms. Pena in the cafeteria.</dd></div>
+        <div><dt>Getting started</dt><dd><ol class="steps"><li>Sign up with the form on this page.</li><li><a href="https://apps.raptortech.com/Apply/MTM1Mjplbi1VUw==" target="_blank" rel="noopener">Register as a district volunteer</a> (Level 1). Tuttle is notified when you're approved.</li><li>Come to orientation.</li><li>Start on your scheduled day.</li></ol></dd></div>
       </dl>
     </div>
   </div>
@@ -223,16 +227,17 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:26px;color:var(--coral);flex:none;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 16px;color:var(--soft)}
+details a{color:var(--blue);font-weight:600}
 @media(max-width:760px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band faq" id="faq">
   <div class="wrap">
     <h2>Questions</h2>
     <div class="qs">
-      <details><summary>Do I need tutoring or teaching experience?</summary><p>Nope. We train every volunteer before they start. Patience and a good attitude matter most.</p></details>
+      <details><summary>Do I need tutoring or teaching experience?</summary><p>Nope. Every volunteer comes to an in-person orientation before they start. Patience and a good attitude matter most.</p></details>
       <details><summary>Do I have to speak Spanish?</summary><p>No. English is great. If you speak Spanish or another language, it's a real help, since many kids are learning English.</p></details>
-      <details><summary>Will my hours count?</summary><p>Yes, you earn volunteer service hours. Your school decides what counts for Bright Futures, honor societies and other programs, so check with your counselor about how to log them.</p></details>
-      <details><summary>Do I need a background check?</summary><p>We're confirming the requirements with Tuttle and will share them with everyone who signs up.</p></details>
+      <details><summary>Will my hours count?</summary><p>Yes, you earn volunteer service hours, including orientation. Your school decides what counts for Bright Futures, honor societies and other programs, so check with your counselor about how to log them. The district's <a href="https://sarasotacountyschools.net/page/high-school-community-service-volunteering-hours" target="_blank" rel="noopener">hours and Bright Futures page</a> has the details.</p></details>
+      <details><summary>Do I need a background check?</summary><p>Yes, a district Level 1 screening. It's free and done online: <a href="https://apps.raptortech.com/Apply/MTM1Mjplbi1VUw==" target="_blank" rel="noopener">register as a Sarasota County Schools volunteer</a>. Tuttle is notified once you're approved. A staff member is always present during the after-school program, so Level 1 is all you need. More on the <a href="https://sarasotacountyschools.net/o/scs/page/volunteer" target="_blank" rel="noopener">district volunteer page</a>.</p></details>
       <details><summary>What if I can't make it one day?</summary><p>Life happens. Just tell us ahead of time so the kids aren't left waiting for you.</p></details>
       <details><summary>Can I volunteer with a friend?</summary><p>Yes! Sign up separately and mention it, and we'll try to schedule you on the same days.</p></details>
     </div>
@@ -246,6 +251,14 @@ details p{padding:0 0 16px;color:var(--soft)}
 .cta .mail{font-size:16px;font-weight:600}
 .cta .stk{position:absolute;top:-26px;right:28px;transform:rotate(10deg);background:var(--lime);border:3px solid #14183a;border-radius:999px;padding:6px 16px;font:600 16px Fredoka,sans-serif}
 .signup-form{display:grid;gap:16px}
+.cta .next{margin-top:18px;background:var(--sky);border:3px solid #14183a;border-radius:20px;padding:16px 20px;font-size:16px;display:grid;gap:10px}
+.cta .next b{font:600 18px Fredoka,sans-serif}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check .bx{flex:none;display:grid;place-items:center;width:26px;height:26px;border:2px solid #14183a;border-radius:7px;background:#fff;font:600 14px Fredoka,sans-serif}
+.check a{color:var(--blue);font-weight:700}
+.cta .next .must{margin:0;font-size:15px;font-weight:700;color:#b3261e}
+.thanks a{color:var(--blue)}
 .signup-form[hidden]{display:none}
 .signup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 .signup-form label{display:grid;gap:6px;font:600 15px Fredoka,sans-serif}
@@ -258,11 +271,11 @@ details p{padding:0 0 16px;color:var(--soft)}
 .days input{width:18px;height:18px;accent-color:var(--coral)}
 .agree{display:grid;gap:10px}
 .signup-form .agree label{display:flex;align-items:flex-start;gap:10px;font:600 16px/1.35 Fredoka,sans-serif;cursor:pointer}
+.signup-form .agree a{color:var(--blue)}
 .signup-form .agree input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--coral)}
 .signup-form .btn{justify-self:start}
 .signup-form .btn:disabled{opacity:.7;cursor:default;transform:none;box-shadow:0 5px 0 #14183a}
 .signup-form :focus-visible,.thanks:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.signup-form .sent{margin:0;font-size:16px;font-weight:600}
 .signup-form .sent{margin:0;font-size:16px;font-weight:600}
 .signup-form .privacy{margin:0;font-size:14px;color:#4a5078}
 .thanks{margin:0;font:600 22px Fredoka,sans-serif}
@@ -276,11 +289,21 @@ details p{padding:0 0 16px;color:var(--soft)}
       <div>
         <h2>Ready to be someone's favorite part of the week?</h2>
         <p>We'll follow up about training and scheduling.</p>
+        <div class="next">
+          <b>Before your first day</b>
+          <ol class="check">
+            <li><span class="bx">1</span>Fill out the sign-up form below</li>
+            <li><span class="bx">2</span><span>Register as a Sarasota County Schools volunteer (Level 1, free, online). <a href="https://apps.raptortech.com/Apply/MTM1Mjplbi1VUw==" target="_blank" rel="noopener">Register here</a></span></li>
+            <li><span class="bx">3</span>Wait for approval. Tuttle is notified, and we'll email you.</li>
+            <li><span class="bx">4</span>Come to orientation (it counts toward your volunteer hours)</li>
+          </ol>
+          <p class="must">You can't start volunteering until step 2 is approved.</p>
+        </div>
       </div>
       <form class="signup-form" id="signupForm" novalidate>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="signup-grid">
-          <label>Student name
+          <label>Your full name
             <input name="name" required autocomplete="name">
           </label>
           <label>School
@@ -308,7 +331,7 @@ details p{padding:0 0 16px;color:var(--soft)}
               <option>12</option>
             </select>
           </label>
-          <label>Student email
+          <label>Your email
             <input name="email" type="email" required autocomplete="email">
           </label>
           <label>Parent/guardian name
@@ -342,6 +365,7 @@ details p{padding:0 0 16px;color:var(--soft)}
         <div class="agree">
           <label><input type="checkbox" name="transport" value="Yes" required> I have my own transportation to Tuttle</label>
           <label><input type="checkbox" name="commitment" value="Yes" required> I understand this needs a consistent weekly commitment</label>
+          <label><input type="checkbox" name="district" value="Yes" required> <span>I have registered, or will register, as a <a href="https://apps.raptortech.com/Apply/MTM1Mjplbi1VUw==" target="_blank" rel="noopener">district volunteer</a> before my first day</span></label>
         </div>
         <p class="privacy">We use this information only to contact you and your parent or guardian about volunteering at Tuttle. It's seen only by our volunteer coordinators and is never shared or sold.</p>
         <button class="btn main" type="submit">Send my sign-up</button>
@@ -360,8 +384,7 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
 </style>
 <footer class="band" style="padding-block:34px">
   <div class="wrap">
-    <div><b>Tuttle After-School Volunteers
-    </b>Organized by parent volunteers to support Tuttle Elementary. This is an independent volunteer effort, not an official Sarasota County Schools website.</div>
+    <div><b>Tuttle After-School Volunteers</b>Organized by parent volunteers to support Tuttle Elementary. This is an independent volunteer effort, not an official Sarasota County Schools website.</div>
     <div>Tuttle Elementary<br>2863 8th St, Sarasota, FL 34237<br><span id="footMail"></span></div>
   </div>
 </footer>
@@ -409,7 +432,8 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
       'Languages': clean(data.get('languages')),
       'Friend': clean(data.get('friend')),
       'Own transportation': clean(data.get('transport')),
-      'Weekly commitment': clean(data.get('commitment'))
+      'Weekly commitment': clean(data.get('commitment')),
+      'District registration': clean(data.get('district'))
     });
 
     button.disabled = true;
@@ -422,7 +446,12 @@ footer b{display:block;font:600 18px Fredoka,sans-serif}
       if (!result.ok) throw new Error(result.error || 'send failed');
       form.hidden = true;
       thanks.hidden = false;
-      thanks.textContent = "You're signed up. We'll email you about training and scheduling.";
+      thanks.textContent = "You're signed up! Next step: ";
+      const reg = document.createElement('a');
+      reg.href = "https://apps.raptortech.com/Apply/MTM1Mjplbi1VUw==";
+      reg.target = '_blank'; reg.rel = 'noopener';
+      reg.textContent = 'register as a district volunteer';
+      thanks.append(reg, ". We'll email you about orientation and scheduling.");
       thanks.focus();
     } catch (err) {
       button.disabled = false;
